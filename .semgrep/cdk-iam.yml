@@ -17,7 +17,7 @@ rules:
           - pattern: |
               new PolicyStatement({..., resources: [..., '*', ...], ...})
     paths:
-      include: ['infra/lib/', 'infra/bin/']
+      include: ['/infra/lib/', '/infra/bin/']
 
   - id: cdk-iam-wildcard-action
     languages: [typescript]
@@ -37,4 +37,4 @@ rules:
           metavariable: $ACTION
           regex: ^['"]([a-zA-Z0-9-]+:)?\*['"]$
     paths:
-      include: ['infra/lib/', 'infra/bin/']
+      include: ['/infra/lib/', '/infra/bin/']
