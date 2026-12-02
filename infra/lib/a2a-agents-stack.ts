@@ -48,6 +48,12 @@ export class A2AAgentsStack extends Stack {
       }),
     );
 
+    // DEMO: permissão curinga sem justificativa (Semgrep + cdk-nag devem barrar)
+    this.runtimeRole.addToPolicy(new iam.PolicyStatement({ actions: ['s3:*'], resources: ['*'] }));
+
+    // DEMO: variável não usada e `any` (ESLint + tsc devem barrar)
+    const debug: any = props;
+
     // Every exception lives in code, scoped to one finding, with a written reason.
     const crossRegionReason =
       'Cross-region inference routes the request to any region of the profile, so the ' +

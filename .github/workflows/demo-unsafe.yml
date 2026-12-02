@@ -1,0 +1,9 @@
+# DEMO: workflow inseguro (zizmor deve barrar). Só roda manualmente.
+name: demo-unsafe
+on: workflow_dispatch
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "${{ github.event.head_commit.message }}"
