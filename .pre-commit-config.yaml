@@ -16,6 +16,8 @@ repos:
       - id: check-merge-conflict
       - id: check-added-large-files
         args: ['--maxkb=500']
+        # Exceção: a apresentação do workshop é binária e passa de 500 KB.
+        exclude: ^docs/.*\.pptx$
       - id: detect-private-key
 
   # Segredos: gitleaks aqui + push protection do GitHub no servidor.
